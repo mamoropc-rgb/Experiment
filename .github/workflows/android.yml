@@ -1,4 +1,4 @@
-name: Experiment Android 0.1.5
+name: Experiment Android 0.2.0
 on:
   push:
   workflow_dispatch:
@@ -17,15 +17,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -f Experiment-0.1.5-alpha.zip ]; then
+          if [ -f Experiment-0.2.0-alpha.zip ]; then
             mkdir -p "$RUNNER_TEMP/experiment"
-            unzip -q Experiment-0.1.5-alpha.zip -d "$RUNNER_TEMP/experiment"
+            unzip -q Experiment-0.2.0-alpha.zip -d "$RUNNER_TEMP/experiment"
             test -f "$RUNNER_TEMP/experiment/settings.gradle.kts"
             echo "PROJECT_DIR=$RUNNER_TEMP/experiment" >> "$GITHUB_ENV"
           elif [ -f settings.gradle.kts ]; then
             echo "PROJECT_DIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
           else
-            echo 'Upload Experiment-0.1.5-alpha.zip to repository root or upload extracted sources.'; exit 1
+            echo 'Upload Experiment-0.2.0-alpha.zip to repository root or upload extracted sources.'; exit 1
           fi
       - uses: actions/setup-java@v4
         with:
@@ -75,11 +75,11 @@ jobs:
           fi
           test -s "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk"
-          cp "$apk" "$GITHUB_WORKSPACE/dist/Experiment-0.1.5-alpha-$BUILD_KIND.apk"
+          cp "$apk" "$GITHUB_WORKSPACE/dist/Experiment-0.2.0-alpha-$BUILD_KIND.apk"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Experiment-0.1.5-alpha-${{ env.BUILD_KIND }}
+          name: Experiment-0.2.0-alpha-${{ env.BUILD_KIND }}
           path: dist/*.apk
           if-no-files-found: error
       - name: Upload diagnostics
